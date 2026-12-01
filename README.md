@@ -1,1 +1,1 @@
-# UTNFRA_SO_Recu_2do_TP_-Calustro-
+Nombre = Morena Calustro | Comision = 111 | Turno = Mañana 
