@@ -1,0 +1,10 @@
+# tasks file for Sudoers_calustro
+
+- name: "Permitir sudo sin clave al grupo GProfesores"
+  lineinfile:
+    path: /etc/sudoers.d/gprofesores
+    line: "%GProfesores ALL=(ALL) NOPASSWD: ALL"
+    create: yes
+    mode: '0440'
+    validate: 'visudo -cf %s'
+    state: present

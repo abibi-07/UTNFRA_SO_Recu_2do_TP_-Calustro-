@@ -1,0 +1,85 @@
+2026-12-01 04:22:30,424 p=12761 u=mcalustro n=ansible | - Role roles/Crea_Carpetas_calustro was created successfully
+2026-12-01 04:22:40,272 p=12762 u=mcalustro n=ansible | - Role roles/Cambia_Propiedad_calustro was created successfully
+2026-12-01 04:22:49,067 p=12763 u=mcalustro n=ansible | - Role roles/Sudoers_calustro was created successfully
+2026-12-01 04:24:41,797 p=12769 u=mcalustro n=ansible | [WARNING]: A duplicate localhost-like entry was found (localhost). First found localhost was
+127.0.0.1
+
+2026-12-01 04:24:42,036 p=12769 u=mcalustro n=ansible | playbook: playbook.yml
+2026-12-01 04:25:12,797 p=12771 u=mcalustro n=ansible | [WARNING]: A duplicate localhost-like entry was found (localhost). First found localhost was
+127.0.0.1
+
+2026-12-01 04:25:12,919 p=12771 u=mcalustro n=ansible | PLAY [all] ************************************************************************************
+2026-12-01 04:25:12,948 p=12771 u=mcalustro n=ansible | TASK [Gathering Facts] ************************************************************************
+2026-12-01 04:25:14,550 p=12771 u=mcalustro n=ansible | ok: [127.0.0.1]
+2026-12-01 04:25:14,556 p=12771 u=mcalustro n=ansible | ok: [localhost]
+2026-12-01 04:25:14,569 p=12771 u=mcalustro n=ansible | TASK [include_role : 2PRecuperatorio] *********************************************************
+2026-12-01 04:25:14,615 p=12771 u=mcalustro n=ansible | TASK [2PRecuperatorio : Rol: 2PRecuperatorio] *************************************************
+2026-12-01 04:25:14,631 p=12771 u=mcalustro n=ansible | ok: [127.0.0.1] => {
+    "msg": "Inicio de tareas dentro del Rol: 2PRecuperatorio"
+}
+2026-12-01 04:25:14,639 p=12771 u=mcalustro n=ansible | ok: [localhost] => {
+    "msg": "Inicio de tareas dentro del Rol: 2PRecuperatorio"
+}
+2026-12-01 04:25:14,646 p=12771 u=mcalustro n=ansible | TASK [2PRecuperatorio : Crear grupos GProfesores y GAlumnos] **********************************
+2026-12-01 04:25:15,063 p=12771 u=mcalustro n=ansible | changed: [localhost] => (item=GProfesores)
+2026-12-01 04:25:15,081 p=12771 u=mcalustro n=ansible | changed: [127.0.0.1] => (item=GProfesores)
+2026-12-01 04:25:15,267 p=12771 u=mcalustro n=ansible | changed: [localhost] => (item=GAlumnos)
+2026-12-01 04:25:15,270 p=12771 u=mcalustro n=ansible | failed: [127.0.0.1] (item=GAlumnos) => {"ansible_loop_var": "item", "changed": false, "item": "GAlumnos", "msg": "groupadd: group 'GAlumnos' already exists\n", "name": "GAlumnos"}
+2026-12-01 04:25:15,291 p=12771 u=mcalustro n=ansible | TASK [2PRecuperatorio : Crear usuario profesor en grupo GProfesores] **************************
+2026-12-01 04:25:15,669 p=12771 u=mcalustro n=ansible | changed: [localhost]
+2026-12-01 04:25:15,676 p=12771 u=mcalustro n=ansible | TASK [2PRecuperatorio : Crear usuario alumno en grupo GAlumnos] *******************************
+2026-12-01 04:25:15,934 p=12771 u=mcalustro n=ansible | changed: [localhost]
+2026-12-01 04:25:15,941 p=12771 u=mcalustro n=ansible | TASK [include_role : Crea_Carpetas_calustro] **************************************************
+2026-12-01 04:25:15,968 p=12771 u=mcalustro n=ansible | TASK [Crea_Carpetas_calustro : Crear estructura de directorios /UTN/Alumno y /UTN/Profesor] ***
+2026-12-01 04:25:16,268 p=12771 u=mcalustro n=ansible | changed: [localhost] => (item=/UTN)
+2026-12-01 04:25:16,473 p=12771 u=mcalustro n=ansible | changed: [localhost] => (item=/UTN/Alumno)
+2026-12-01 04:25:16,663 p=12771 u=mcalustro n=ansible | changed: [localhost] => (item=/UTN/Profesor)
+2026-12-01 04:25:16,672 p=12771 u=mcalustro n=ansible | TASK [include_role : Cambia_Propiedad_calustro] ***********************************************
+2026-12-01 04:25:16,700 p=12771 u=mcalustro n=ansible | TASK [Cambia_Propiedad_calustro : Asignar propietario alumno a /UTN/Alumno] *******************
+2026-12-01 04:25:16,909 p=12771 u=mcalustro n=ansible | changed: [localhost]
+2026-12-01 04:25:16,916 p=12771 u=mcalustro n=ansible | TASK [Cambia_Propiedad_calustro : Asignar propietario profesor a /UTN/Profesor] ***************
+2026-12-01 04:25:17,119 p=12771 u=mcalustro n=ansible | changed: [localhost]
+2026-12-01 04:25:17,125 p=12771 u=mcalustro n=ansible | TASK [include_role : Sudoers_calustro] ********************************************************
+2026-12-01 04:25:17,162 p=12771 u=mcalustro n=ansible | TASK [Sudoers_calustro : Permitir sudo sin clave al grupo GProfesores] ************************
+2026-12-01 04:25:17,445 p=12771 u=mcalustro n=ansible | changed: [localhost]
+2026-12-01 04:25:17,452 p=12771 u=mcalustro n=ansible | TASK [Otra tarea] *****************************************************************************
+2026-12-01 04:25:17,464 p=12771 u=mcalustro n=ansible | ok: [localhost] => {
+    "msg": "Despues de la ejecucion de los roles"
+}
+2026-12-01 04:25:17,479 p=12771 u=mcalustro n=ansible | PLAY RECAP ************************************************************************************
+2026-12-01 04:25:17,480 p=12771 u=mcalustro n=ansible | 127.0.0.1                  : ok=2    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-12-01 04:25:17,480 p=12771 u=mcalustro n=ansible | localhost                  : ok=10   changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2026-12-01 04:28:10,821 p=13375 u=mcalustro n=ansible | PLAY [all] ************************************************************************************
+2026-12-01 04:28:10,829 p=13375 u=mcalustro n=ansible | TASK [Gathering Facts] ************************************************************************
+2026-12-01 04:28:11,893 p=13375 u=mcalustro n=ansible | ok: [localhost]
+2026-12-01 04:28:11,905 p=13375 u=mcalustro n=ansible | TASK [include_role : 2PRecuperatorio] *********************************************************
+2026-12-01 04:28:11,937 p=13375 u=mcalustro n=ansible | TASK [2PRecuperatorio : Rol: 2PRecuperatorio] *************************************************
+2026-12-01 04:28:11,949 p=13375 u=mcalustro n=ansible | ok: [localhost] => {
+    "msg": "Inicio de tareas dentro del Rol: 2PRecuperatorio"
+}
+2026-12-01 04:28:11,956 p=13375 u=mcalustro n=ansible | TASK [2PRecuperatorio : Crear grupos GProfesores y GAlumnos] **********************************
+2026-12-01 04:28:12,251 p=13375 u=mcalustro n=ansible | ok: [localhost] => (item=GProfesores)
+2026-12-01 04:28:12,442 p=13375 u=mcalustro n=ansible | ok: [localhost] => (item=GAlumnos)
+2026-12-01 04:28:12,448 p=13375 u=mcalustro n=ansible | TASK [2PRecuperatorio : Crear usuario profesor en grupo GProfesores] **************************
+2026-12-01 04:28:12,855 p=13375 u=mcalustro n=ansible | ok: [localhost]
+2026-12-01 04:28:12,862 p=13375 u=mcalustro n=ansible | TASK [2PRecuperatorio : Crear usuario alumno en grupo GAlumnos] *******************************
+2026-12-01 04:28:13,094 p=13375 u=mcalustro n=ansible | ok: [localhost]
+2026-12-01 04:28:13,102 p=13375 u=mcalustro n=ansible | TASK [include_role : Crea_Carpetas_calustro] **************************************************
+2026-12-01 04:28:13,130 p=13375 u=mcalustro n=ansible | TASK [Crea_Carpetas_calustro : Crear estructura de directorios /UTN/Alumno y /UTN/Profesor] ***
+2026-12-01 04:28:13,453 p=13375 u=mcalustro n=ansible | ok: [localhost] => (item=/UTN)
+2026-12-01 04:28:13,648 p=13375 u=mcalustro n=ansible | ok: [localhost] => (item=/UTN/Alumno)
+2026-12-01 04:28:13,865 p=13375 u=mcalustro n=ansible | ok: [localhost] => (item=/UTN/Profesor)
+2026-12-01 04:28:13,874 p=13375 u=mcalustro n=ansible | TASK [include_role : Cambia_Propiedad_calustro] ***********************************************
+2026-12-01 04:28:13,907 p=13375 u=mcalustro n=ansible | TASK [Cambia_Propiedad_calustro : Asignar propietario alumno a /UTN/Alumno] *******************
+2026-12-01 04:28:14,118 p=13375 u=mcalustro n=ansible | ok: [localhost]
+2026-12-01 04:28:14,126 p=13375 u=mcalustro n=ansible | TASK [Cambia_Propiedad_calustro : Asignar propietario profesor a /UTN/Profesor] ***************
+2026-12-01 04:28:14,328 p=13375 u=mcalustro n=ansible | ok: [localhost]
+2026-12-01 04:28:14,335 p=13375 u=mcalustro n=ansible | TASK [include_role : Sudoers_calustro] ********************************************************
+2026-12-01 04:28:14,365 p=13375 u=mcalustro n=ansible | TASK [Sudoers_calustro : Permitir sudo sin clave al grupo GProfesores] ************************
+2026-12-01 04:28:14,663 p=13375 u=mcalustro n=ansible | ok: [localhost]
+2026-12-01 04:28:14,671 p=13375 u=mcalustro n=ansible | TASK [Otra tarea] *****************************************************************************
+2026-12-01 04:28:14,685 p=13375 u=mcalustro n=ansible | ok: [localhost] => {
+    "msg": "Despues de la ejecucion de los roles"
+}
+2026-12-01 04:28:14,701 p=13375 u=mcalustro n=ansible | PLAY RECAP ************************************************************************************
+2026-12-01 04:28:14,702 p=13375 u=mcalustro n=ansible | localhost                  : ok=10   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

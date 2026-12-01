@@ -1,0 +1,11 @@
+# tasks file for Crea_Carpetas_calustro
+
+- name: "Crear estructura de directorios /UTN/Alumno y /UTN/Profesor"
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop:
+    - /UTN
+    - /UTN/Alumno
+    - /UTN/Profesor

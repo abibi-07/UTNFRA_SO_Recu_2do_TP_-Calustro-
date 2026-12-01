@@ -1,0 +1,13 @@
+# tasks file for Cambia_Propiedad_calustro
+
+- name: "Asignar propietario alumno a /UTN/Alumno"
+  file:
+    path: /UTN/Alumno
+    owner: alumno
+    state: directory
+
+- name: "Asignar propietario profesor a /UTN/Profesor"
+  file:
+    path: /UTN/Profesor
+    owner: profesor
+    state: directory
