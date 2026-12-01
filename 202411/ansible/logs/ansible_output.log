@@ -83,3 +83,15 @@
 }
 2026-12-01 04:28:14,701 p=13375 u=mcalustro n=ansible | PLAY RECAP ************************************************************************************
 2026-12-01 04:28:14,702 p=13375 u=mcalustro n=ansible | localhost                  : ok=10   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2026-12-01 05:08:17,090 p=14091 u=mcalustro n=ansible | @all:
+  |--@produccion:
+  |  |--localhost
+  |--@testing:
+  |--@ungrouped:
+2026-12-01 05:08:45,732 p=14092 u=mcalustro n=ansible | localhost | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "changed": false,
+    "ping": "pong"
+}
